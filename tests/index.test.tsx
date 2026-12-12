@@ -189,6 +189,21 @@ describe('Steps', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
+  it('exposes only the current step, regardless of its status', () => {
+    const items = [{ title: 'First' }, { title: 'Second', status: 'error' }] as const;
+    const { container, rerender } = render(<Steps initial={2} current={2} items={[...items]} />);
+
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent('First');
+
+    rerender(<Steps initial={2} current={3} items={[...items]} onChange={() => {}} />);
+    const current = container.querySelectorAll('[aria-current="step"]');
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent('Second');
+
+    rerender(<Steps initial={2} current={4} items={[...items]} />);
+    expect(container.querySelector('[aria-current]')).toBeNull();
+  });
+
   it('onChange', () => {
     const onChange = jest.fn();
     const { container } = render(

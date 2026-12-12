@@ -220,6 +220,7 @@ export default function Step(props: StepProps) {
 
   let stepNode: React.ReactNode = (
     <ItemComponent
+      aria-current={active ? 'step' : undefined}
       {...restItemProps}
       {...accessibilityProps}
       className={classString}
