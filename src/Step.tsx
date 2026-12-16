@@ -8,6 +8,9 @@ import { UnstableContext } from './UnstableContext';
 import StepIcon, { StepIconSemanticContext } from './StepIcon';
 import { StepsContext } from './Context';
 
+const interactiveSelector =
+  'a[href], button, input, label, select, summary, textarea, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"]';
+
 export interface StepProps {
   // style
   prefixCls?: string;
@@ -104,6 +107,11 @@ export default function Step(props: StepProps) {
     accessibilityProps.role = 'button';
     accessibilityProps.tabIndex = 0;
     accessibilityProps.onClick = (e) => {
+      const control = (e.target as Element).closest?.(interactiveSelector);
+      if (control && control !== e.currentTarget && e.currentTarget.contains(control)) {
+        return;
+      }
+
       onItemClick?.(e);
       onClick?.(index);
     };

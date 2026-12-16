@@ -369,6 +369,48 @@ describe('Steps', () => {
     expect(onItemClick).not.toHaveBeenCalled();
   });
 
+  it('does not select the step when interacting with controls in its content', () => {
+    const onChange = jest.fn();
+    const onStepClick = jest.fn();
+    const onDetailsClick = jest.fn();
+    const { container, getByText, getByLabelText } = render(
+      <Steps
+        onChange={onChange}
+        items={[
+          { title: 'Start' },
+          {
+            title: 'Review',
+            onClick: onStepClick,
+            content: (
+              <>
+                <button type="button" onClick={onDetailsClick}>
+                  <span>Show details</span>
+                </button>
+                <a href="#help">Help</a>
+                <input type="checkbox" aria-label="Accept" />
+              </>
+            ),
+          },
+        ]}
+      />,
+    );
+
+    fireEvent.click(getByText('Show details'));
+    fireEvent.click(getByText('Help'));
+    const checkbox = getByLabelText('Accept') as HTMLInputElement;
+    fireEvent.click(checkbox);
+
+    expect(onDetailsClick).toHaveBeenCalledTimes(1);
+    expect(checkbox.checked).toBe(true);
+    expect(onStepClick).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('Review'));
+    fireEvent.keyDown(container.querySelectorAll('.rc-steps-item')[1], { key: 'Enter' });
+    expect(onStepClick).toHaveBeenCalledTimes(2);
+    expect(onChange.mock.calls).toEqual([[1], [1]]);
+  });
+
   it('itemRender', () => {
     const { container } = render(
       <Steps
