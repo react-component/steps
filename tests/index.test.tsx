@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { createEvent, render, fireEvent } from '@testing-library/react';
 import Steps from '../src';
 
@@ -367,6 +368,91 @@ describe('Steps', () => {
     expect(spaceEvent.defaultPrevented).toBe(false);
     expect(onChange).not.toHaveBeenCalled();
     expect(onItemClick).not.toHaveBeenCalled();
+  });
+
+  it('does not select the step when interacting with controls in its content', () => {
+    const onChange = jest.fn();
+    const onStepClick = jest.fn();
+    const onDetailsClick = jest.fn();
+    const { container, getByText, getByLabelText } = render(
+      <Steps
+        onChange={onChange}
+        items={[
+          { title: 'Start' },
+          {
+            title: 'Review',
+            onClick: onStepClick,
+            content: (
+              <>
+                <button type="button" onClick={onDetailsClick}>
+                  <span>Show details</span>
+                </button>
+                <a href="#help">Help</a>
+                <input type="checkbox" aria-label="Accept" />
+              </>
+            ),
+          },
+        ]}
+      />,
+    );
+
+    fireEvent.click(getByText('Show details'));
+    fireEvent.click(getByText('Help'));
+    const checkbox = getByLabelText('Accept') as HTMLInputElement;
+    fireEvent.click(checkbox);
+
+    expect(onDetailsClick).toHaveBeenCalledTimes(1);
+    expect(checkbox.checked).toBe(true);
+    expect(onStepClick).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('Review'));
+    fireEvent.keyDown(container.querySelectorAll('.rc-steps-item')[1], { key: 'Enter' });
+    expect(onStepClick).toHaveBeenCalledTimes(2);
+    expect(onChange.mock.calls).toEqual([[1], [1]]);
+  });
+
+  it.each([
+    [
+      'a custom checkbox',
+      (onClick: () => void) => (
+        <div role="checkbox" aria-checked={false} tabIndex={0} onClick={onClick}>
+          <span>Nested control</span>
+        </div>
+      ),
+    ],
+    [
+      'a portaled button',
+      (onClick: () => void) =>
+        createPortal(
+          <button type="button" onClick={onClick}>
+            Nested control
+          </button>,
+          document.body,
+        ),
+    ],
+  ] as const)('leaves step selection unchanged when clicking %s', (_, renderControl) => {
+    const onChange = jest.fn();
+    const onStepClick = jest.fn();
+    const onControlClick = jest.fn();
+    const { getByText } = render(
+      <Steps
+        onChange={onChange}
+        items={[
+          { title: 'Start' },
+          { title: 'Review', onClick: onStepClick, content: renderControl(onControlClick) },
+        ]}
+      />,
+    );
+
+    fireEvent.click(getByText('Nested control'));
+    expect(onControlClick).toHaveBeenCalledTimes(1);
+    expect(onStepClick).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('Review'));
+    expect(onStepClick).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls).toEqual([[1]]);
   });
 
   it('itemRender', () => {
