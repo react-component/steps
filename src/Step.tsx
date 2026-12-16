@@ -9,7 +9,7 @@ import StepIcon, { StepIconSemanticContext } from './StepIcon';
 import { StepsContext } from './Context';
 
 const interactiveSelector =
-  'a[href], button, input, label, select, summary, textarea, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"]';
+  'a[href], button, input, label, select, summary, textarea, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"]';
 
 export interface StepProps {
   // style
@@ -108,7 +108,7 @@ export default function Step(props: StepProps) {
     accessibilityProps.tabIndex = 0;
     accessibilityProps.onClick = (e) => {
       const control = (e.target as Element).closest?.(interactiveSelector);
-      if (control && control !== e.currentTarget && e.currentTarget.contains(control)) {
+      if (control && control !== e.currentTarget) {
         return;
       }
 
