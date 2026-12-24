@@ -47,6 +47,8 @@ export default () => (
 );
 ```
 
+通过 `items` 传入步骤数据。从使用嵌套 `<Steps.Step>` 元素的旧示例迁移时，请将每个步骤支持的条目属性（如 `title` 和 `content`）移到 `items` 数组的对应项中。
+
 在线预览：https://steps.react-component.vercel.app/
 
 ## 示例
