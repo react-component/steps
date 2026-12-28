@@ -47,6 +47,8 @@ export default () => (
 );
 ```
 
+Pass step data through `items`. When migrating an older example that uses nested `<Steps.Step>` elements, move each step's supported item props (such as `title` and `content`) into an entry in the `items` array instead.
+
 Online preview: https://steps.react-component.vercel.app/
 
 ## Examples
