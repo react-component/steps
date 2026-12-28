@@ -336,6 +336,22 @@ describe('Steps', () => {
     expect(spaceEvent.defaultPrevented).toBe(true);
   });
 
+  it.each(['Enter', ' '])('activates a step only once while holding %p', (key) => {
+    const onChange = jest.fn();
+    const onClick = jest.fn();
+    const { getByRole } = render(
+      <Steps items={[{ title: 'Start' }, { title: 'Next', onClick }]} onChange={onChange} />,
+    );
+    const step = getByRole('button', { name: 'Next' });
+    fireEvent.keyDown(step, { key });
+    const repeat = createEvent.keyDown(step, { key, repeat: true });
+    fireEvent(step, repeat);
+
+    expect(repeat.defaultPrevented).toBe(true);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
   it('should leave Enter/Space untouched when they bubble up from a nested input', () => {
     const onChange = jest.fn();
     const onItemClick = jest.fn();
