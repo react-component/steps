@@ -5,6 +5,7 @@ exports[`Steps components 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <li
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -36,6 +37,7 @@ exports[`Steps render renders correctly 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -202,6 +204,7 @@ exports[`Steps render renders current correctly 1`] = `
     </div>
   </div>
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -260,6 +263,7 @@ exports[`Steps render renders progressDot correctly 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -372,6 +376,7 @@ exports[`Steps render renders progressDot function correctly 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -538,6 +543,7 @@ exports[`Steps render renders status correctly 1`] = `
     </div>
   </div>
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-error rc-steps-item-active"
   >
     <div
@@ -596,6 +602,7 @@ exports[`Steps render renders step with description 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -728,6 +735,7 @@ exports[`Steps render renders step with description and status 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-wait rc-steps-item-active"
   >
     <div
@@ -860,6 +868,7 @@ exports[`Steps render renders stepIcon function correctly 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -972,6 +981,7 @@ exports[`Steps render renders titlePlacement correctly 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-vertical"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -1085,6 +1095,7 @@ exports[`Steps render renders vertical correctly 1`] = `
   direction="vertical"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-active"
   >
     <div
@@ -1197,6 +1208,7 @@ exports[`Steps render renders with falsy children 1`] = `
   class="rc-steps rc-steps-horizontal rc-steps-title-horizontal"
 >
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-wait rc-steps-item-active"
   >
     <div
@@ -1362,6 +1374,7 @@ exports[`Steps should render customIcon correctly 1`] = `
     </div>
   </div>
   <div
+    aria-current="step"
     class="rc-steps-item rc-steps-item-process rc-steps-item-custom rc-steps-item-active"
   >
     <div
