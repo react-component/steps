@@ -117,7 +117,9 @@ export default function Step(props: StepProps) {
       }
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        e.currentTarget.click();
+        if (!e.repeat) {
+          e.currentTarget.click();
+        }
       }
     };
   }
