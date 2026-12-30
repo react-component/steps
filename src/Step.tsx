@@ -222,6 +222,7 @@ export default function Step(props: StepProps) {
 
   let stepNode: React.ReactNode = (
     <ItemComponent
+      {...(ItemComponent === 'button' ? { type: 'button', disabled } : {})}
       {...restItemProps}
       {...accessibilityProps}
       className={classString}

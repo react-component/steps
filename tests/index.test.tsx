@@ -443,6 +443,30 @@ describe('Steps', () => {
     expect(iconEle.textContent).toBe('little');
   });
 
+  it('keeps button items out of form submission and disables them natively', () => {
+    const onChange = jest.fn();
+    const onSubmit = jest.fn((event) => event.preventDefault());
+    const { getByRole } = render(
+      <form onSubmit={onSubmit}>
+        <Steps
+          components={{ item: 'button' }}
+          items={[{ title: 'First' }, { title: 'Next' }, { title: 'Locked', disabled: true }]}
+          onChange={onChange}
+        />
+      </form>,
+    );
+
+    const next = getByRole('button', { name: 'Next' });
+    const locked = getByRole('button', { name: 'Locked' });
+    fireEvent.click(next);
+    fireEvent.click(locked);
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(locked).toBeDisabled();
+  });
+
   it('components', () => {
     const { container } = render(
       <Steps
