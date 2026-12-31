@@ -62,6 +62,7 @@ export default function Step(props: StepProps) {
 
   // ========================== Data ==========================
   const {
+    key: _key,
     onClick: onItemClick,
     title,
     subTitle,

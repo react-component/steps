@@ -42,6 +42,32 @@ describe('Steps', () => {
       expect(container.firstChild).toMatchSnapshot();
     });
 
+    it('keeps content with its key and reports the new position after a reorder', () => {
+      const onChange = jest.fn();
+      const address = { key: 0, title: 'Address', content: <input aria-label="Street" /> };
+      const payment = { key: 'pay', title: 'Payment', content: <input aria-label="Card" /> };
+      const { getByLabelText, getByText, rerender } = render(
+        <Steps items={[address, payment]} onChange={onChange} />,
+      );
+      const street = getByLabelText('Street');
+      fireEvent.change(street, { target: { value: 'Main' } });
+
+      rerender(<Steps items={[payment, address]} initial={3} current={3} onChange={onChange} />);
+      expect(getByLabelText('Street')).toBe(street);
+      expect((street as HTMLInputElement).value).toBe('Main');
+      expect((getByLabelText('Card') as HTMLInputElement).value).toBe('');
+      fireEvent.click(getByText('Address'));
+      expect(onChange).toHaveBeenCalledWith(4);
+    });
+
+    it('keeps keyed content separate from an unkeyed item at the same index', () => {
+      const item = { title: 'Details', content: <input aria-label="Name" /> };
+      const { getByLabelText, rerender } = render(<Steps items={[item]} />);
+      const original = getByLabelText('Name');
+      rerender(<Steps items={[{ ...item, key: 0 }]} />);
+      expect(getByLabelText('Name')).not.toBe(original);
+    });
+
     it('renders status correctly', () => {
       const { container } = render(setSteps({ current: 2, status: 'error' }));
       expect(container.firstChild).toMatchSnapshot();

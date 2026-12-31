@@ -35,6 +35,8 @@ export type ItemSemanticName =
 export type ComponentType = React.ComponentType<any> | string;
 
 export type StepItem = {
+  /** Stable identity when inserting or reordering steps. */
+  key?: React.Key;
   /** @deprecated Please use `content` instead. */
   description?: React.ReactNode;
   content?: React.ReactNode;
@@ -205,7 +207,7 @@ export default function Steps(props: StepsProps) {
 
     return (
       <Step
-        key={stepIndex}
+        key={item.key == null ? stepIndex : `item-${item.key}`}
         // Style
         prefixCls={prefixCls}
         classNames={classNames}

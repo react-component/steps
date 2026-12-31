@@ -94,6 +94,7 @@ Then open `http://localhost:8000`.
 | `description` | React.ReactNode | - | Deprecated. Use `content` instead. |
 | `disabled` | boolean | false | Disable step click behavior. |
 | `icon` | React.ReactNode | - | Custom step icon. |
+| `key` | React.Key | Step index | Stable identity for dynamic steps. Use unique keys to keep local state when inserting or reordering items. `current` and `onChange` still use numeric step positions. |
 | `onClick` | React.MouseEventHandler | - | Item click handler. |
 | `status` | Status | - | Item status. |
 | `style` | React.CSSProperties | - | Item style. |
