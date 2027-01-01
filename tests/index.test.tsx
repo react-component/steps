@@ -52,10 +52,27 @@ describe('Steps', () => {
       const street = getByLabelText('Street');
       fireEvent.change(street, { target: { value: 'Main' } });
 
-      rerender(<Steps items={[payment, address]} initial={3} current={3} onChange={onChange} />);
+      rerender(<Steps items={[payment, address]} onChange={onChange} />);
       expect(getByLabelText('Street')).toBe(street);
       expect((street as HTMLInputElement).value).toBe('Main');
       expect((getByLabelText('Card') as HTMLInputElement).value).toBe('');
+      fireEvent.click(getByText('Address'));
+      expect(onChange).toHaveBeenCalledWith(1);
+    });
+
+    it('keeps keyed content and updates the click index when only initial changes', () => {
+      const onChange = jest.fn();
+      const items = [
+        { key: 'pay', title: 'Payment' },
+        { key: 'address', title: 'Address', content: <input aria-label="Street" /> },
+      ];
+      const { getByLabelText, getByText, rerender } = render(
+        <Steps items={items} onChange={onChange} />,
+      );
+      const street = getByLabelText('Street');
+
+      rerender(<Steps items={items} initial={3} onChange={onChange} />);
+      expect(getByLabelText('Street')).toBe(street);
       fireEvent.click(getByText('Address'));
       expect(onChange).toHaveBeenCalledWith(4);
     });
