@@ -60,7 +60,7 @@ describe('Steps', () => {
       expect(onChange).toHaveBeenCalledWith(1);
     });
 
-    it('keeps keyed content and updates the click index when only initial changes', () => {
+    it('keeps keyed content and updates the click index when the initial offset changes', () => {
       const onChange = jest.fn();
       const items = [
         { key: 'pay', title: 'Payment' },
@@ -71,7 +71,7 @@ describe('Steps', () => {
       );
       const street = getByLabelText('Street');
 
-      rerender(<Steps items={items} initial={3} onChange={onChange} />);
+      rerender(<Steps items={items} initial={3} current={3} onChange={onChange} />);
       expect(getByLabelText('Street')).toBe(street);
       fireEvent.click(getByText('Address'));
       expect(onChange).toHaveBeenCalledWith(4);
